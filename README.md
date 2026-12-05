@@ -17,7 +17,7 @@
 > Claude Code. Anthropic's terms may not allow using a Claude subscription sign-in in third-party
 > apps; doing so **could put your account at risk**. The endpoint can change or disappear at any time.
 > For this reason the OAuth client ID is **not included** in this repository and no prebuilt APKs
-> are published. Use at your own risk.
+> are published – the installer builds the app on your own PC. Use at your own risk.
 >
 > **Nem hivatalos projekt – nincs kapcsolatban az Anthropic-kal.** Egy **nem dokumentált** végpontról
 > olvassa a keretet, és a Claude Code bejelentkezési folyamatát használja. Az Anthropic feltételei nem
@@ -59,34 +59,41 @@ watch only.
 ### Requirements
 
 - Wear OS 5+ watch (WFF v2), tested on **Samsung Galaxy Watch7** (450×450).
-- To build: Android SDK (platform 34, build-tools 34.0.0), **JDK 17–21** (not 25), Python 3 with Pillow (face generator), Windows PowerShell for the face build script.
+- Windows PC for the installer (Android SDK, JDK 17–21, adb – see below). Python 3 + Pillow only if you change the face design (`gen_face.py`).
 
-### Build
+### Install (Windows installer)
+
+The installer **builds the app on your own PC** with your own client ID and installs it on the watch over
+Wi‑Fi – no prebuilt APKs are distributed.
+
+1. Install the prerequisites (once):
+   - [Android Studio](https://developer.android.com/studio) (or the SDK command-line tools) with **SDK Platform 34** and **Build-Tools 34.0.0**
+   - **JDK 17–21**, e.g. `winget install EclipseAdoptium.Temurin.21.JDK`
+   - adb – included in the SDK (`platform-tools`), or `winget install Google.PlatformTools`
+2. On the watch: *Settings → Developer options* → **ADB debugging** and **Wireless debugging** ON. Watch and PC on the same Wi‑Fi.
+3. Download the source ([latest release](https://github.com/fferi16/claude-watch/releases/latest) → *Source code (zip)*), unzip, and double-click **`install.bat`**.
+4. The installer asks for:
+   - the **client ID** (saved only to `local.properties` on your PC, never committed),
+   - on first use, the watch's **pairing address + code** (*Wireless debugging → Pair new device*),
+   - the watch's **address** (IP:port shown under *Wireless debugging*).
+5. It builds (first run downloads Gradle – a few minutes), installs the app and the face, switches to the
+   face and opens the app → **sign in with the QR code**.
+
+Tip: keep the watch screen on during installation – Wear OS drops Wi‑Fi when it sleeps (the installer retries).
+
+Non-interactive: `.\install.ps1 -Watch 192.168.1.50:41234 -ClientId <id> [-PairAddress IP:PORT -PairCode 123456] [-SkipBuild]`
+
+### Manual build
 
 ```powershell
-# 1. Client ID – NOT in the repo. Add it to local.properties (git-ignored):
+# local.properties (git-ignored):
 #    sdk.dir=C\:/Android/Sdk
 #    claude.clientId=<OAuth client id>
-# 2. App
-.\gradlew.bat assembleDebug
-# 3. Watch face (generates the WFF XML + images, then packs and signs with the debug key)
-.\face\build.ps1
-```
-
-Outputs: `app/build/outputs/apk/debug/app-debug.apk` and `out/claude-ora-face.apk`.
-
-### Install on the watch
-
-1. Watch: *Settings → Developer options → ADB debugging* and *Wireless debugging* on; pair once (`adb pair IP:PORT`).
-2. Then:
-
-```powershell
-adb connect <watch-ip>:<port>
+.\gradlew.bat assembleDebug          # app  → app/build/outputs/apk/debug/app-debug.apk
+.aceuild.ps1                      # face → out/claude-ora-face.apk  (-NoGen: skip the Python generator)
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb install -r out/claude-ora-face.apk
 ```
-
-3. Long-press the watch face → pick **Claude Watch**. Open the **Claude Watch** app and sign in with the QR code.
 
 ### Project layout
 
@@ -101,6 +108,7 @@ face/                 Watch Face Format v2 face (resource-only APK)
   gen_face.py         generates res/raw/watchface.xml + curved labels (EN default, HU in drawable-hu)
   build.ps1           aapt2 → zipalign → apksigner
 assets.py             pixel mascot + icon images
+install.ps1 / .bat    Windows installer (build on your PC + install over Wi-Fi ADB)
 docs/                 screenshots
 ```
 
@@ -144,34 +152,41 @@ a szerver leáll, amikor bezárod a képernyőt. A kulcsok az app privát tárol
 ### Követelmények
 
 - Wear OS 5+ óra (WFF v2), kipróbálva: **Samsung Galaxy Watch7** (450×450).
-- Fordításhoz: Android SDK (platform 34, build-tools 34.0.0), **JDK 17–21** (a 25 nem jó), Python 3 + Pillow (számlap-generátor), Windows PowerShell a számlap build szkripthez.
+- Windows gép a telepítőhöz (Android SDK, JDK 17–21, adb – lásd lent). Python 3 + Pillow csak akkor kell, ha a számlap dizájnját módosítod (`gen_face.py`).
 
-### Fordítás
+### Telepítés (Windows telepítő)
+
+A telepítő **a saját gépeden fordítja le** az appot a saját kliens-azonosítóddal, és Wi‑Fi-n felteszi az órára –
+kész APK-t nem terjesztünk.
+
+1. Előfeltételek (egyszer):
+   - [Android Studio](https://developer.android.com/studio) (vagy az SDK parancssori eszközei), benne **SDK Platform 34** és **Build-Tools 34.0.0**
+   - **JDK 17–21**, pl. `winget install EclipseAdoptium.Temurin.21.JDK`
+   - adb – benne van az SDK-ban (`platform-tools`), vagy `winget install Google.PlatformTools`
+2. Az órán: *Beállítások → Fejlesztői beállítások* → **ADB hibakeresés** és **Vezeték nélküli hibakeresés** BE. Az óra és a gép ugyanazon a Wi‑Fi-n.
+3. Töltsd le a forrást ([legújabb kiadás](https://github.com/fferi16/claude-watch/releases/latest) → *Source code (zip)*), csomagold ki, és kattints duplán az **`install.bat`**-ra.
+4. A telepítő megkérdezi:
+   - a **kliens-azonosítót** (csak a gépeden, a `local.properties` fájlban tárolja, sosem kerül a gitbe),
+   - első alkalommal az óra **párosítási címét és kódját** (*Vezeték nélküli hibakeresés → Új eszköz párosítása*),
+   - az óra **címét** (IP:port a *Vezeték nélküli hibakeresés* alatt).
+5. Lefordít (első futáskor letölti a Gradle-t – pár perc), telepíti az appot és a számlapot, átvált a számlapra
+   és megnyitja az appot → **lépj be a QR-kóddal**.
+
+Tipp: telepítés közben tartsd ébren az óra kijelzőjét – alváskor a Wear OS lekapcsolja a Wi‑Fi-t (a telepítő újrapróbálja).
+
+Paraméterekkel: `.\install.ps1 -Watch 192.168.1.50:41234 -ClientId <azonosító> [-PairAddress IP:PORT -PairCode 123456] [-SkipBuild]`
+
+### Kézi fordítás
 
 ```powershell
-# 1. Kliens-azonosító – NINCS a repóban. Írd be a local.properties fájlba (git nem követi):
+# local.properties (a git nem követi):
 #    sdk.dir=C\:/Android/Sdk
 #    claude.clientId=<OAuth kliens-azonosító>
-# 2. App
-.\gradlew.bat assembleDebug
-# 3. Számlap (legenerálja a WFF XML-t és a képeket, majd becsomagolja és aláírja a debug kulccsal)
-.\face\build.ps1
-```
-
-Eredmény: `app/build/outputs/apk/debug/app-debug.apk` és `out/claude-ora-face.apk`.
-
-### Telepítés az órára
-
-1. Az órán: *Beállítások → Fejlesztői beállítások → ADB hibakeresés* és *Vezeték nélküli hibakeresés* be; egyszer párosítsd (`adb pair IP:PORT`).
-2. Utána:
-
-```powershell
-adb connect <óra-ip>:<port>
+.\gradlew.bat assembleDebug          # app      → app/build/outputs/apk/debug/app-debug.apk
+.aceuild.ps1                      # számlap  → out/claude-ora-face.apk  (-NoGen: Python-generátor nélkül)
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 adb install -r out/claude-ora-face.apk
 ```
-
-3. Nyomd hosszan a számlapot → válaszd a **Claude Watch**-ot. Nyisd meg a **Claude Watch** appot, és lépj be a QR-kóddal.
 
 ### Felépítés
 
@@ -186,6 +201,7 @@ face/                 Watch Face Format v2 számlap (csak erőforrás APK)
   gen_face.py         legenerálja a res/raw/watchface.xml-t és az íves feliratokat (angol alap, magyar a drawable-hu-ban)
   build.ps1           aapt2 → zipalign → apksigner
 assets.py             pixel-figura és ikonok
+install.ps1 / .bat    Windows telepítő (fordítás a gépeden + telepítés Wi-Fi ADB-vel)
 docs/                 képernyőképek
 ```
 

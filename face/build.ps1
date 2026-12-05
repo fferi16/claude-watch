@@ -1,4 +1,5 @@
 ﻿# Óralap (WFF) csomag építése: python gen_face.py → aapt2 → zipalign → aláírás → out\claude-ora-face.apk
+param([switch]$NoGen)   # -NoGen: a repóban lévő, már legenerált res/ használata (nem kell Python)
 $ErrorActionPreference = 'Stop'
 $sdk = if ($env:ANDROID_HOME) { $env:ANDROID_HOME } else { 'C:\Android\Sdk' }
 $bt  = "$sdk\build-tools\34.0.0"
@@ -9,7 +10,7 @@ $env:PATH = "$env:JAVA_HOME\bin;$env:PATH"
 $here = $PSScriptRoot
 $tmp  = Join-Path $here 'build'
 $out  = Join-Path $here '..\out'
-python -I (Join-Path $here 'gen_face.py'); if ($LASTEXITCODE) { throw 'gen_face failed' }
+if (-not $NoGen) { python -I (Join-Path $here 'gen_face.py'); if ($LASTEXITCODE) { throw 'gen_face failed' } }
 if (Test-Path $tmp) { Remove-Item -Recurse -Force $tmp }
 New-Item -ItemType Directory -Force $tmp, $out | Out-Null
 & "$bt\aapt2.exe" compile --dir (Join-Path $here 'res') -o "$tmp\res.zip"; if ($LASTEXITCODE) { throw 'compile' }
