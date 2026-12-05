@@ -1,0 +1,14 @@
+# build
+build/
+.gradle/
+out/
+*.apk
+.idea/
+*.iml
+.kotlin/
+
+# local / private – NEVER commit
+local.properties
+telepit.ps1
+*.keystore
+token*.json

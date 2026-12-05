@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="hu.feri.claudeora.face" android:versionCode="3" android:versionName="1.0.0">
+  <uses-sdk android:minSdkVersion="33" android:targetSdkVersion="34"/>
+  <uses-feature android:name="android.hardware.type.watch"/>
+  <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION"/>
+  <application android:label="Claude Watch" android:hasCode="false">
+    <meta-data android:name="com.google.android.wearable.standalone" android:value="true"/>
+    <property android:name="com.google.wear.watchface.format.version" android:value="2"/>
+    <property android:name="com.google.wear.watchface.format.publisher" android:value="feri"/>
+  </application>
+</manifest>

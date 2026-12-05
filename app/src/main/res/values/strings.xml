@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Claude Watch</string>
+    <string name="cx_5h">Claude · 5-hour limit</string>
+    <string name="cx_week">Claude · weekly limit</string>
+    <string name="cx_desc_5h">Claude 5-hour limit %1$s, resets %2$s</string>
+    <string name="cx_desc_week">Claude weekly limit %1$s, resets %2$s</string>
+    <string-array name="days_short">
+        <item>Mo</item><item>Tu</item><item>We</item><item>Th</item><item>Fr</item><item>Sa</item><item>Su</item>
+    </string-array>
+
+    <string name="card_5h">5-HOUR LIMIT</string>
+    <string name="card_week">WEEKLY LIMIT</string>
+    <string name="resets_in">resets %1$s  ·  in %2$s</string>
+    <string name="left_now">now</string>
+    <string name="left_dh">%1$dd %2$dh</string>
+    <string name="left_hm">%1$dh %2$dm</string>
+    <string name="left_m">%1$dm</string>
+    <string name="pace_start">window just started</string>
+    <string name="pace_out">burning fast · runs out before reset</string>
+    <string name="pace_brisk">brisk pace · ends around ~%1$d%%</string>
+    <string name="pace_calm">easy pace · ends around ~%1$d%%</string>
+    <string name="pace_ok">on track · ends around ~%1$d%%</string>
+    <string name="loading">loading…</string>
+    <string name="no_data">no data yet</string>
+    <string name="refreshing">refreshing…</string>
+    <string name="updated_tap">updated %1$s  ·  tap</string>
+    <string name="hold_relogin">hold to sign in again</string>
+    <string name="err_no_token">Not signed in – open the app.</string>
+
+    <string name="login_title">SIGN IN</string>
+    <string name="login_scan">Scan with your phone</string>
+    <string name="login_same_wifi">phone and watch on the same Wi‑Fi</string>
+    <string name="login_wifi_wait">Connecting to Wi‑Fi…</string>
+    <string name="login_no_wifi">No Wi‑Fi. Turn on Wi‑Fi on the watch, then try again.</string>
+    <string name="login_working">Signing in…</string>
+    <string name="login_ok">Signed in</string>
+    <string name="login_failed">Sign-in failed</string>
+    <string name="login_no_client">Client ID missing. See the README (claude.clientId).</string>
+
+    <string name="web_title">Claude Watch · sign in</string>
+    <string name="web_step1">1. Sign in to Claude and approve access.</string>
+    <string name="web_step1_btn">Open Claude sign-in</string>
+    <string name="web_step2">2. Copy the code you get, paste it here and send it to the watch.</string>
+    <string name="web_paste">Paste the code here</string>
+    <string name="web_send">Send to watch</string>
+    <string name="web_ok">Done! The watch is signed in. You can close this page.</string>
+    <string name="web_err">Something went wrong: %1$s</string>
+    <string name="web_bad_state">This code belongs to a different sign-in attempt. Start again from step 1.</string>
+</resources>

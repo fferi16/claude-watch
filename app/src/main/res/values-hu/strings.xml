@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cx_5h">Claude · 5 órás keret</string>
+    <string name="cx_week">Claude · heti keret</string>
+    <string name="cx_desc_5h">Claude 5 órás keret %1$s, nullázás %2$s</string>
+    <string name="cx_desc_week">Claude heti keret %1$s, nullázás %2$s</string>
+    <string-array name="days_short">
+        <item>H</item><item>K</item><item>Sze</item><item>Cs</item><item>P</item><item>Szo</item><item>V</item>
+    </string-array>
+
+    <string name="card_5h">5 ÓRÁS KERET</string>
+    <string name="card_week">HETI KERET</string>
+    <string name="resets_in">nullázás %1$s  ·  %2$s múlva</string>
+    <string name="left_now">most</string>
+    <string name="left_dh">%1$dn %2$dó</string>
+    <string name="left_hm">%1$dó %2$dp</string>
+    <string name="left_m">%1$dp</string>
+    <string name="pace_start">most indult az időablak</string>
+    <string name="pace_out">gyorsan fogy · a vége előtt elfogy</string>
+    <string name="pace_brisk">élénk tempó · várható a végére ~%1$d%%</string>
+    <string name="pace_calm">kényelmes tempó · várható a végére ~%1$d%%</string>
+    <string name="pace_ok">rendben · várható a végére ~%1$d%%</string>
+    <string name="loading">lekérdezés…</string>
+    <string name="no_data">még nincs adat</string>
+    <string name="refreshing">frissítés…</string>
+    <string name="updated_tap">frissítve %1$s  ·  koppints</string>
+    <string name="hold_relogin">nyomva tartva: újra belépés</string>
+    <string name="err_no_token">Nincs bejelentkezve – nyisd meg az appot.</string>
+
+    <string name="login_title">BEJELENTKEZÉS</string>
+    <string name="login_scan">Olvasd be a telefonnal</string>
+    <string name="login_same_wifi">a telefon és az óra ugyanazon a Wi‑Fi-n</string>
+    <string name="login_wifi_wait">Wi‑Fi kapcsolódás…</string>
+    <string name="login_no_wifi">Nincs Wi‑Fi. Kapcsold be az órán a Wi‑Fi-t, és próbáld újra.</string>
+    <string name="login_working">Bejelentkezés…</string>
+    <string name="login_ok">Bejelentkezve</string>
+    <string name="login_failed">Sikertelen bejelentkezés</string>
+    <string name="login_no_client">Hiányzik a kliens-azonosító. Lásd a README-t (claude.clientId).</string>
+
+    <string name="web_title">Claude Watch · bejelentkezés</string>
+    <string name="web_step1">1. Lépj be a Claude-ba, és engedélyezd a hozzáférést.</string>
+    <string name="web_step1_btn">Claude belépés megnyitása</string>
+    <string name="web_step2">2. Másold ki a kapott kódot, illeszd be ide, és küldd el az órának.</string>
+    <string name="web_paste">Ide illeszd be a kódot</string>
+    <string name="web_send">Küldés az órára</string>
+    <string name="web_ok">Kész! Az óra be van jelentkezve, ezt az oldalt bezárhatod.</string>
+    <string name="web_err">Hiba történt: %1$s</string>
+    <string name="web_bad_state">Ez a kód egy másik belépési kísérlethez tartozik. Kezdd újra az 1. lépéssel.</string>
+</resources>
